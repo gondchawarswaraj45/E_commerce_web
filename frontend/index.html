@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexBuy | Modern E-Commerce Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside>
+            <div class="logo">
+                <i data-lucide="shopping-bag"></i>
+                <span>NexBuy</span>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active" onclick="showPage('home')">
+                        <i data-lucide="home"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li onclick="showPage('catalog')">
+                        <i data-lucide="grid"></i>
+                        <span>Catalog</span>
+                    </li>
+                    <li onclick="showPage('orders')">
+                        <i data-lucide="package"></i>
+                        <span>My Orders</span>
+                    </li>
+                    <li onclick="showPage('profile')">
+                        <i data-lucide="user"></i>
+                        <span>Profile</span>
+                    </li>
+                </ul>
+            </nav>
+            <div class="nav-footer" style="margin-top: auto;">
+                <li onclick="logout()">
+                    <i data-lucide="log-out"></i>
+                    <span>Sign Out</span>
+                </li>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main>
+            <header>
+                <div class="search-bar">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search products, brands..." onkeyup="handleSearch(this.value)">
+                </div>
+                <div class="user-actions">
+                    <div class="theme-toggle" onclick="toggleTheme()" style="cursor:pointer; background:var(--glass); padding:0.75rem; border-radius:12px; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; transition: all 0.3s ease;">
+                        <i data-lucide="sun" id="theme-icon"></i>
+                    </div>
+                    <div class="cart-btn" onclick="toggleCart()">
+                        <i data-lucide="shopping-cart"></i>
+                        <span class="badge" id="cart-count">0</span>
+                    </div>
+                    <div class="user-profile" style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Swaraj" style="width:40px; border-radius:12px; border:1px solid var(--primary);">
+                        <span style="font-weight:600; font-size:0.9rem;">Swaraj Kumar</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Sections -->
+            <div id="home-page" class="page-section active">
+                <section id="hero" style="margin-bottom: 3rem;">
+                    <h1 style="font-size: 3.5rem; font-weight: 900; margin-bottom: 1rem; line-height: 1.1; letter-spacing: -2px; background: linear-gradient(to right, #fff, var(--text-dim)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        REDEFINE YOUR<br><span style="background: linear-gradient(to right, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">EXPERIENCE.</span>
+                    </h1>
+                    <p style="color: var(--text-dim); font-size: 1.1rem; max-width: 500px; line-height: 1.6;">
+                        The next generation of premium hardware and digital essentials. Exclusive drops. Cyberpunk aesthetic. 
+                    </p>
+                </section>
+
+                <div class="product-grid" id="product-grid">
+                    <!-- Products injected by JS -->
+                </div>
+            </div>
+
+            <div id="catalog-page" class="page-section">
+                <h1 style="margin-bottom: 2rem;">Full Catalog</h1>
+                <div class="product-grid" id="catalog-grid"></div>
+            </div>
+
+            <div id="orders-page" class="page-section">
+                <h1 style="margin-bottom: 2rem;">My Orders</h1>
+                <div class="orders-list" id="orders-list">
+                    <p style="color:var(--text-dim)">No orders found. Start shopping to see your history!</p>
+                </div>
+            </div>
+
+            <div id="profile-page" class="page-section">
+                <h1 style="margin-bottom: 2rem;">Your Profile</h1>
+                <div class="product-card" style="max-width: 500px;">
+                    <div style="display:flex; align-items:center; gap:2rem; margin-bottom:2rem;">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Swaraj" style="width:100px; border-radius:24px; border:2px solid var(--primary);">
+                        <div>
+                            <h2>Swaraj Kumar</h2>
+                            <p style="color:var(--text-dim)">swaraj@test.com</p>
+                        </div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:1rem;">
+                        <div style="display:flex; justify-content:space-between; padding:1rem; background:var(--glass); border-radius:12px;">
+                            <span style="color:var(--text-dim)">User ID</span>
+                            <span style="font-weight:600">USR-8271</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; padding:1rem; background:var(--glass); border-radius:12px;">
+                            <span style="color:var(--text-dim)">Phone</span>
+                            <span style="font-weight:600">9876543210</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Cart Panel -->
+        <div class="cart-panel" id="cart-panel">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <div class="close-cart" onclick="toggleCart()">
+                    <i data-lucide="x"></i>
+                </div>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items injected by JS -->
+            </div>
+            <div class="cart-footer">
+                <div class="total-row">
+                    <span>Total</span>
+                    <span id="cart-total">₹0.00</span>
+                </div>
+                <button class="checkout-btn" onclick="placeOrder()">Checkout Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
