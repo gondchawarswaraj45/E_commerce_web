@@ -176,4 +176,4 @@ chmod +x build.sh && ./build.sh
 
 ## 👨‍💻 Author
 
-Built for internship portfolio — demonstrates Java OOP, Collections, Streams API, and Java 21 features.
+Swaraj Gondchawar
